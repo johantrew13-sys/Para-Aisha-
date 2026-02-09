@@ -1,0 +1,177 @@
+%%html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Aisha 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+.section {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.5s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#question {
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat;
+}
+
+#final {
+    background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover no-repeat;
+}
+
+.card {
+    background: rgba(0,0,0,0.5);
+    padding: 30px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    animation: fadeUp 2s ease;
+}
+
+h1 {
+    font-size: 1.7em;
+    animation: pulse 4s infinite;
+}
+
+p {
+    font-size: 1.05em;
+    line-height: 1.6em;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 1em;
+    border: none;
+    border-radius: 30px;
+    margin: 12px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff6f91;
+    color: white;
+    box-shadow: 0 0 10px rgba(255,182,193,0.8);
+}
+
+#no {
+    background: #6bcf9b;
+    color: white;
+    position: absolute;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.85; }
+}
+
+/* ✨ Partículas */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 215, 185, 0.7);
+    border-radius: 50%;
+    animation: float 12s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_8b4bfa3c4a.mp3">
+</audio>
+
+<div class="section" id="question">
+    <div class="card">
+        <h1>Aisha 💖</h1>
+        <p>¿Quieres ser mi San Valentín?</p>
+        <button id="yes">Sí 💕</button>
+        <button id="no">No 😢</button>
+    </div>
+</div>
+
+<div class="section hidden" id="final">
+    <div class="card">
+        <h1>Para ti, Aisha 🌅</h1>
+        <p>
+            Te lo he dicho muchas veces, pero aun así no imaginé que la vida nos llevaría tan lejos.
+            Estoy agradecido primero con Dios por permitirme conocerte y regalarnos este amor tan real.
+            <br><br>
+            No pensé que llegaríamos a amarnos tan fuerte, tan profundo,
+            de esa manera que calma, que cuida y que sostiene.
+            <br><br>
+            Siempre querré lo mejor para ti.
+            Estaré a tu lado hasta donde Dios me lo permita
+            y hasta donde me alcance la vida.
+            <br><br>
+            <strong>
+            Y si existe otra vida después de esta,
+            te volvería a elegir sin pensarlo.
+            </strong>
+            <br><br>
+            💖 5 de enero de 2026 💖
+        </p>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    document.getElementById("music").play();
+    createSparkles();
+});
+
+function createSparkles() {
+    for (let i = 0; i < 25; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.animationDuration = 8 + Math.random() * 6 + "s";
+        document.body.appendChild(s);
+    }
+}
+</script>
+
+</body>
+</html>
